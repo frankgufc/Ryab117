@@ -1,0 +1,23 @@
+name: Build Ryab-117
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ryab-117-${{ matrix.os }}
+          path: |
+            build/Ryab117_artefacts/Release/VST3
+            build/Ryab117_artefacts/Release/Standalone
+            build/Ryab117_artefacts/Release/AU
